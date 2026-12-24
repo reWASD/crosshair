@@ -15,6 +15,7 @@
     AutomationProperties.AutomationId="OverlayCrosshair"
     Background="Transparent"
     RenderOptions.ClearTypeHint="Enabled"
+    ShowActivated="False"
     ShowInTaskbar="False"
     SizeChanged="UpdateSize"
     TextOptions.TextFormattingMode="Ideal"

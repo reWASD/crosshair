@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Interop;
+using DiscSoft.NET.Base.Utils;
 using OverlayCrosshair.Infrastructure.KeyBindings;
 
 namespace DTOverlay
@@ -11,6 +12,7 @@ namespace DTOverlay
 
         private readonly OverlayCrosshairVM _vm = new();
         private MagnificatorView? _magnifierWindow;
+        private bool _isMagnifierInitialized;
 
         public OverlayCrosshairView(Crosshair crosshair)
         {
@@ -25,7 +27,7 @@ namespace DTOverlay
         {
             IsShowed = false;
             Hide();
-            NativeMethods.MagSetFullscreenTransform(1.0f, 0, 0);
+            ResetFullscreenMagnification();
 
             if (_magnifierWindow != null)
             {
@@ -42,11 +44,14 @@ namespace DTOverlay
 
             if (_vm.UseMagnifier)
             {
-                NativeMethods.MagInitialize();
+                // Once per run: after an extra MagInitialize the full-screen zoom stops working.
+                if (!_isMagnifierInitialized)
+                    _isMagnifierInitialized = NativeMethods.MagInitialize();
+
                 if (_vm.IsFullscreen)
                 {
                     if (!MagnifyFullscreen())
-                        return;
+                        Tracer.TraceWrite("OverlayCrosshairView: full-screen magnification failed");
                 }
                 else
                 {
@@ -56,7 +61,7 @@ namespace DTOverlay
                 }
             }
 
-            if (_vm.UseCrosshair && !_vm.IsFullscreen)
+            if (_vm.UseCrosshair && !_vm.IsFullscreenExclusive)
             {
                 SetPosSizeCross();
                 Show();
@@ -66,7 +71,17 @@ namespace DTOverlay
                 _magnifierWindow?.ExcludeWindowFromMagnification(new WindowInteropHelper(this).Handle);
         }
 
-        public void PreClose() => _magnifierWindow?.Close();
+        public void PreClose()
+        {
+            _magnifierWindow?.Close();
+            ResetFullscreenMagnification();
+
+            if (_isMagnifierInitialized)
+            {
+                NativeMethods.MagUninitialize();
+                _isMagnifierInitialized = false;
+            }
+        }
 
         protected override void OnSourceInitialized(EventArgs e)
         {
@@ -74,9 +89,15 @@ namespace DTOverlay
             OverlayUtils.SetExtStyle(this);
         }
 
+        private void ResetFullscreenMagnification()
+        {
+            if (_isMagnifierInitialized)
+                NativeMethods.MagSetFullscreenTransform(1.0f, 0, 0);
+        }
+
         private bool MagnifyFullscreen()
         {
-            var screen = OverlayUtils.GetDesktopWorkingArea(_vm.SelectedMonitor);
+            var screen = OverlayUtils.GetDesktopWorkingArea(_vm.SelectedMonitor, true);
             var xOffset = (int)((screen.Width - screen.Width / _vm.Magnification) / 2);
             var yOffset = (int)((screen.Height - screen.Height / _vm.Magnification) / 2);
             return NativeMethods.MagSetFullscreenTransform(_vm.Magnification, xOffset, yOffset);
@@ -89,8 +110,7 @@ namespace DTOverlay
 
             OverlayUtils.SetAlign(_vm.SelectedMonitor, _vm.VerticalDelta, _vm.HorizontalDelta, this, true);
             NativeMethods.SetWindowPos(new WindowInteropHelper(this).Handle, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
-                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_SHOWWINDOW);
-            Activate();
+                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE | NativeMethods.SWP_SHOWWINDOW);
 
             Width = _vm.Size;
             Height = _vm.Size;

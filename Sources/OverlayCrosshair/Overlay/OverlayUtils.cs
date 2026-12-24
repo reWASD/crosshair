@@ -45,7 +45,7 @@ namespace DTOverlay
             var top = area.Y + (area.Height - window.ActualHeight * scale) / 2 + offsetY;
 
             NativeMethods.SetWindowPos(new WindowInteropHelper(window).Handle, IntPtr.Zero, (int)left, (int)top, 0, 0,
-                NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOZORDER);
+                NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOZORDER | NativeMethods.SWP_NOACTIVATE);
         }
 
         /// <summary>Keeps the window on top, lets the mouse through and hides it from the taskbar and Alt+Tab.</summary>

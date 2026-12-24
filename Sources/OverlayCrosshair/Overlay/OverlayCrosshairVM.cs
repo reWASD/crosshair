@@ -23,14 +23,18 @@ namespace DTOverlay
             var dpiX = OverlayUtils.GetDpi(SelectedMonitor);
             var dpiCoeeficient = (double)96 / dpiX;
             int calcSide = Math.Min(desktopWorkingArea.Height, desktopWorkingArea.Width);
-            Size = calcSide * cross.Size / 1000 * dpiCoeeficient;
             SizeMag = (int)(calcSide * cross.MagnificationSizePercents / 100 * dpiCoeeficient);
-            IsFullscreen = cross.MagnificationSizePercents >= 100 | OverlayUtils.IsFullscreenExclusive();
+            IsFullscreenExclusive = OverlayUtils.IsFullscreenExclusive();
+            IsFullscreen = cross.MagnificationSizePercents >= 100 || IsFullscreenExclusive;
             Magnification = (float)cross.Magnification;
             UseMagnifier = cross.UseMagnifier;
             UseCrosshair = cross.UseCrosshair;
-            HorizontalDelta = (int)(desktopWorkingArea.Width * cross.HorizontalDelta  / 100 );
-            VerticalDelta = (int)(desktopWorkingArea.Height * cross.VerticalDelta  / 100);
+
+            // The full-screen zoom also magnifies the crosshair window, so its size and offset are reduced by the same factor.
+            var zoomCompensation = UseMagnifier && IsFullscreen && !IsFullscreenExclusive && Magnification > 0 ? 1.0 / Magnification : 1.0;
+            Size = calcSide * cross.Size / 1000 * dpiCoeeficient * zoomCompensation;
+            HorizontalDelta = (int)(desktopWorkingArea.Width * cross.HorizontalDelta / 100 * zoomCompensation);
+            VerticalDelta = (int)(desktopWorkingArea.Height * cross.VerticalDelta / 100 * zoomCompensation);
         }
 
         public string SelectedMonitor;
@@ -109,6 +113,14 @@ namespace DTOverlay
         {
             get => _IsFullscreen;
             set => SetProperty(ref _IsFullscreen, value);
+        }
+
+        private bool _IsFullscreenExclusive;
+        /// <summary>An exclusive full-screen game is running: windows cannot be drawn over it.</summary>
+        public bool IsFullscreenExclusive
+        {
+            get => _IsFullscreenExclusive;
+            set => SetProperty(ref _IsFullscreenExclusive, value);
         }
 
         private bool _UseCrosshair;

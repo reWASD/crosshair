@@ -11,7 +11,9 @@ Crosshair draws a crosshair and a magnifier over other windows on Windows. The o
 - Horizontal and vertical offset from the center of the monitor.
 - Choice of monitor when several are connected.
 
-The crosshair is visible over windowed and borderless games. In exclusive full-screen mode only the magnifier works, and it magnifies the whole screen. The same happens when the magnifier size is set to 100%.
+The crosshair and the magnifier work over windowed and borderless games. Exclusive full-screen mode is not supported: switch the game to windowed or borderless mode.
+
+With the magnifier size set to 100% the whole screen is magnified.
 
 ## Requirements
 

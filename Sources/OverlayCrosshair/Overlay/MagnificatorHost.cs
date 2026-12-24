@@ -47,15 +47,11 @@ namespace DTOverlay
 
         protected override void Dispose(bool disposing)
         {
-            var timer = _timer;
-            _timer = null;
             if (disposing)
-                timer?.Dispose();
+                _timer?.Dispose();
 
+            _timer = null;
             base.Dispose(disposing);
-
-            if (disposing && timer != null)
-                NativeMethods.MagUninitialize();
         }
     }
 }

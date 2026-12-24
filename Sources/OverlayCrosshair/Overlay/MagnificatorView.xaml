@@ -9,6 +9,7 @@
     AutomationProperties.AutomationId="OverlayCrosshairMagnification"
     Background="Transparent"
     RenderOptions.ClearTypeHint="Enabled"
+    ShowActivated="False"
     ShowInTaskbar="False"
     Topmost="True"
     Loaded="OnLoaded"
