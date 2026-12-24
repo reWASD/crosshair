@@ -2,6 +2,8 @@
 
 Crosshair draws a crosshair and a magnifier over other windows on Windows. The overlay does not take clicks, so the mouse keeps working in the game underneath.
 
+![Crosshair main window: crosshair and magnifier settings on the left, preview in the middle, backgrounds and offset on the right](docs/screenshot.jpg)
+
 ## Features
 
 - 25 crosshair shapes with adjustable size, thickness, color, edging and opacity.
