@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<DrawingGroup x:Key="Reset" drawingInfo:DrawingInfo.Id="Reset"   xmlns:drawingInfo="clr-namespace:DiscSoft.NET.Common.Utils.AttachedBehaviours;assembly=DiscSoft.NET.Common">
+    <DrawingGroup.Children>
+        <DrawingGroup>
+            <DrawingGroup.Children>
+                <GeometryDrawing Brush="#FFFFE795" >
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry FillRule="Nonzero" Figures="M12.72,4.5C11.7525,2.29625 9.55625,0.75 7,0.75 3.55375,0.75 0.75,3.55375 0.75,7 0.75,10.4462 3.55375,13.25 7,13.25L7,12C4.2425,12 2,9.7575 2,7 2,4.2425 4.2425,2 7,2 8.8425,2 10.4375,3.0125 11.305,4.5L8.875,4.5 12,9.5 15.125,4.5 12.72,4.5z" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup.Children>
+            <DrawingGroup.ClipGeometry>
+                <RectangleGeometry Rect="0,0,16,14" />
+            </DrawingGroup.ClipGeometry>
+        </DrawingGroup>
+    </DrawingGroup.Children>
+</DrawingGroup>
+</ResourceDictionary>

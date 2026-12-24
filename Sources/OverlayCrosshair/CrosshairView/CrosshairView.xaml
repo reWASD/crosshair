@@ -1,0 +1,141 @@
+﻿<UserControl
+    x:Class="OverlayCrosshair.Views.CrosshairView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:attachedBehaviours="clr-namespace:OverlayCrosshair.Utils.AttachedBehaviours"
+    xmlns:views="clr-namespace:OverlayCrosshair.Views"
+    xmlns:converters="clr-namespace:DiscSoft.NET.Common.Utils.Converters;assembly=DiscSoft.NET.Common"
+    xmlns:converters2="clr-namespace:OverlayCrosshair.Utils.Converters"
+    xmlns:crosshair="clr-namespace:OverlayCrosshair.Controls.Crosshair"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:recolorableImages="clr-namespace:DiscSoft.NET.Common.View.RecolorableImages;assembly=DiscSoft.NET.Common"
+    d:DesignHeight="300"
+    d:DesignWidth="300"
+    mc:Ignorable="d">
+
+    <UserControl.Template>
+        <ControlTemplate TargetType="views:CrosshairView">
+            <Grid>
+
+                <Grid Margin="350,0,180,0">
+                    <Border
+                        Width="{Binding CurrentScreenWorkArea.Width, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                        Height="{Binding CurrentScreenWorkArea.Height, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding CrosshairBackground, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
+
+                    <Border
+                        Width="{Binding CurrentScreenWorkArea.Width, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                        Height="{Binding CurrentScreenWorkArea.Height, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding CurrentCrosshair.UseMagnifier, Converter={converters:BooleanToVisibilityConverter}, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}">
+                        <Border.Clip>
+                            <RectangleGeometry Rect="{Binding CurrentCrosshair.ClippingMagnificationRect, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+                        </Border.Clip>
+
+                        <Border
+                            Width="{Binding CurrentScreenWorkArea.Width, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                            Height="{Binding CurrentScreenWorkArea.Height, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                            RenderTransformOrigin="0.5 0.5">
+                            <Border.RenderTransform>
+                                <TransformGroup>
+                                    <TranslateTransform X="{Binding CurrentCrosshair.DeltaScaled.X, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" Y="{Binding CurrentCrosshair.DeltaScaled.Y, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+                                    <ScaleTransform ScaleX="{Binding CurrentCrosshair.Magnification, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" ScaleY="{Binding CurrentCrosshair.Magnification, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+                                </TransformGroup>
+                            </Border.RenderTransform>
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding CrosshairBackground, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" Stretch="UniformToFill" />
+                            </Border.Background>
+                        </Border>
+                    </Border>
+
+                    <Line
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Stretch"
+                        Stroke="#80FFFFFF"
+                        StrokeDashArray="2"
+                        Visibility="{Binding IsCenterlinesVisible, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}, Converter={converters:BooleanToVisibilityConverter}}"
+                        Y1="0"
+                        Y2="10000" />
+                    <Line
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Stroke="#80FFFFFF"
+                        StrokeDashArray="2"
+                        Visibility="{Binding IsCenterlinesVisible, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}, Converter={converters:BooleanToVisibilityConverter}}"
+                        X1="0"
+                        X2="10000" />
+                    <Border Margin="-3000,-3000,-3000,-3000" Visibility="{Binding CurrentCrosshair.UseCrosshair, Converter={converters:BooleanToVisibilityConverter}, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}">
+                        <Grid>
+                            <recolorableImages:RecolorableSVG
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                attachedBehaviours:ScaleByMonitorSizeService.Height="{Binding Size}"
+                                attachedBehaviours:ScaleByMonitorSizeService.Margin="{Binding Margin}"
+                                attachedBehaviours:ScaleByMonitorSizeService.Width="{Binding Size}"
+                                ColorShiftBrush="{Binding EdgingBrush}"
+                                DataContext="{Binding CurrentCrosshair, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                                Drawing="{Binding CrosshairResourceIdx, Converter={converters2:CrosshairIndexToDrawingConverter}}"
+                                IsColorShift="True"
+                                IsThicknessScale="True"
+                                Opacity="{Binding UIOpacity}"
+                                ThicknessScalePercent="{Binding EdgingThicknessValue}" />
+
+                            <recolorableImages:RecolorableSVG
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                attachedBehaviours:ScaleByMonitorSizeService.Height="{Binding Size}"
+                                attachedBehaviours:ScaleByMonitorSizeService.Margin="{Binding Margin}"
+                                attachedBehaviours:ScaleByMonitorSizeService.Width="{Binding Size}"
+                                ColorShiftBrush="{Binding Brush}"
+                                DataContext="{Binding CurrentCrosshair, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                                Drawing="{Binding CrosshairResourceIdx, Converter={converters2:CrosshairIndexToDrawingConverter}}"
+                                IsColorShift="True"
+                                IsThicknessScale="True"
+                                Opacity="{Binding UIOpacity}"
+                                ThicknessScalePercent="{Binding Thickness}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+                <Grid
+                    Width="350"
+                    HorizontalAlignment="Left"
+                    Background="{DynamicResource ContentBackground}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="1" Background="{DynamicResource ContentBackground}">
+                        <Border>
+                            <crosshair:CrosshairEditPanel VerticalAlignment="Stretch" DataContext="{Binding CurrentCrosshair, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid HorizontalAlignment="Right" Background="{DynamicResource ContentBackground}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <crosshair:CrosshairBackgrounds x:Name="Backgrounds" SelectedBackgroundIndex="{Binding CrosshairBackgrondIndex, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+
+                    <crosshair:CrosshairPosition
+                        x:Name="Position"
+                        Grid.Row="1"
+                        Crosshair="{Binding CurrentCrosshair, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}"
+                        IsCenterlinesVisible="{Binding IsCenterlinesVisible, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType=views:CrosshairView}}" />
+
+                </Grid>
+
+            </Grid>
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

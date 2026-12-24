@@ -1,0 +1,68 @@
+﻿<UserControl
+    x:Class="DiscSoft.NET.Common.View.Controls.zColorPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dsConverters="clr-namespace:DiscSoft.NET.Common.Utils.Converters"
+    xmlns:local="clr-namespace:DiscSoft.NET.Common.View.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <UserControl.Template>
+        <ControlTemplate TargetType="local:zColorPicker">
+            <Border
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+                <StackPanel Margin="10">
+
+                    <ItemsControl
+                        ItemsSource="{TemplateBinding PredefinedColors}">
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate DataType="Color">
+                                <Button
+                                    x:Name="btn_SetPredefinedColor"
+                                    Width="{Binding PreDefinedColorSquareSize, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}"
+                                    Height="{Binding PreDefinedColorSquareSize, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}"
+                                    Margin="{Binding PreDefinedColorsMargin, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}"
+                                    AutomationProperties.AutomationId="{Binding Converter={dsConverters:ColorToSolidBrushConverter}, ConverterParameter='s'}"
+                                    Background="{Binding Converter={dsConverters:ColorToSolidBrushConverter}}"
+                                    BorderThickness="0"
+                                    Command="{Binding ChangeColorCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{DynamicResource ButtonStripped}" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Value="True">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{dsConverters:ValuesAreEqual}">
+                                                <Binding Path="Color" RelativeSource="{RelativeSource FindAncestor, AncestorType=local:zColorPicker}" />
+                                                <Binding />
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter TargetName="btn_SetPredefinedColor" Property="BorderBrush" Value="#555555" />
+                                        <Setter TargetName="btn_SetPredefinedColor" Property="BorderThickness" Value="3" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid
+                                    Margin="{Binding PreDefinedColorsMargin, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}, Converter={dsConverters:NumericValueMultiplier}, ConverterParameter=-1}"
+                                    Columns="{Binding PredefinedColorsContainerNumberOfColumns, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}"
+                                    Rows="{Binding PredefinedColorsContainerNumberOfRows, RelativeSource={RelativeSource FindAncestor, AncestorType=local:zColorPicker}}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                </StackPanel>
+
+            </Border>
+
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

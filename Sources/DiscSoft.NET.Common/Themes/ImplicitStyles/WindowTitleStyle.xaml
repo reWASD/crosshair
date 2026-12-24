@@ -1,0 +1,75 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DiscSoft.NET.Common.View.Controls"
+    xmlns:converters="clr-namespace:DiscSoft.NET.Common.Utils.Converters"
+    xmlns:base="clr-namespace:DiscSoft.NET.Base">
+
+    <Style TargetType="controls:WindowTitle">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource WindowForeground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+
+                <ControlTemplate TargetType="{x:Type controls:WindowTitle}">
+
+                    <Border
+                        Height="30"
+                        MinWidth="100"
+                        HorizontalAlignment="Stretch"
+                        Background="{TemplateBinding Background}"
+                        Focusable="False">
+
+                        <Grid
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Focusable="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Image
+                                x:Name="WindowTitleIcon"
+                                Width="16"
+                                Height="16"
+                                Margin="12,0,0,0"
+                                Visibility="{TemplateBinding IcoVisibility}" />
+
+                            <ContentPresenter
+                                x:Name="ContentPresenter"
+                                Grid.Column="1"
+                                Margin="7,0,7,0"
+                                HorizontalAlignment="Stretch"
+                                Focusable="False" />
+
+                            <TextBlock
+                                x:Name="tbTitle"
+                                Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Style="{DynamicResource WindowTitleTextBlockStyle}"
+                                Text="{x:Static base:DTVersion.PRODUCT_NAME}"
+                                Visibility="Collapsed" />
+
+                        </Grid>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IcoWidth, RelativeSource={RelativeSource Mode=Self}, Converter={converters:ValueIsNotNull}}" Value="True">
+                            <Setter TargetName="WindowTitleIcon" Property="Width" Value="{Binding IcoWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IcoHeight, RelativeSource={RelativeSource Mode=Self}, Converter={converters:ValueIsNotNull}}" Value="True">
+                            <Setter TargetName="WindowTitleIcon" Property="Height" Value="{Binding IcoHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding Content, ElementName=ContentPresenter}" Value="{x:Null}">
+                            <Setter TargetName="tbTitle" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

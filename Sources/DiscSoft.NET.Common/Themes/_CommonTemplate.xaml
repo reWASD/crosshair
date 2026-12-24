@@ -1,0 +1,34 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+
+        <ResourceDictionary Source="../Images/_Images.xaml" />
+
+        <ResourceDictionary Source="Controls/_Controls.xaml" />
+
+        <ResourceDictionary Source="ImplicitStyles/_ImplicitStyles.xaml" />
+
+        <ResourceDictionary Source="Windows/WindowStyles.xaml" />
+
+        <ResourceDictionary Source="WindowHeaderButtons/WindowHeaderButtons.xaml" />
+
+
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="InvisibleFocusVisualStyle">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="WindowTitleTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="10,0,0,0" />
+    </Style>
+
+</ResourceDictionary>

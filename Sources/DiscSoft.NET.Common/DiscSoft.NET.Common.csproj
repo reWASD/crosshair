@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\WindowHeaderButtons\ico_Close.png" />
+    <Resource Include="Images\WindowHeaderButtons\ico_Maximize.png" />
+    <Resource Include="Images\WindowHeaderButtons\ico_Minimize.png" />
+    <Resource Include="Images\WindowHeaderButtons\ico_Restore.png" />
+    <Resource Include="Images\_Images4k\WindowHeaderButtons\ico_Close%404k.png" />
+    <Resource Include="Images\_Images4k\WindowHeaderButtons\ico_Maximize%404k.png" />
+    <Resource Include="Images\_Images4k\WindowHeaderButtons\ico_Minimize%404k.png" />
+    <Resource Include="Images\_Images4k\WindowHeaderButtons\ico_Restore%404k.png" />
+  </ItemGroup>
+
+</Project>

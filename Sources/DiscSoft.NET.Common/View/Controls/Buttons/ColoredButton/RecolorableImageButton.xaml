@@ -1,0 +1,117 @@
+﻿<controls:BaseColoredButton
+    x:Class="DiscSoft.NET.Common.View.Controls.Buttons.RecolorableImageButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DiscSoft.NET.Common.View.Controls.Buttons"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:recolorableImages="clr-namespace:DiscSoft.NET.Common.View.RecolorableImages"
+    mc:Ignorable="d">
+
+    <controls:BaseColoredButton.Template>
+
+        <ControlTemplate TargetType="{x:Type controls:RecolorableImageButton}">
+            <Border
+                x:Name="Border"
+                Width="{TemplateBinding Width}"
+                Height="{TemplateBinding Height}"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+
+
+                <recolorableImages:RecolorableImage
+                    x:Name="Image"
+                    ColorShiftBrush="{TemplateBinding ColorShiftBrush}"
+                    Foreground="{TemplateBinding Foreground}"
+                    IsColorShift="{TemplateBinding IsColorShift}"
+                    Source="{TemplateBinding Source}"
+                    Stretch="None"
+                    UseLayoutRounding="True" />
+
+            </Border>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="ColorShiftBrush" Value="Transparent">
+                    <Setter TargetName="Image" Property="Opacity" Value="0" />
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOverHiglightEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding HighlightedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding HighlightedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </MultiTrigger>
+
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding PressedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding PressedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </Trigger>
+
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding HighlightedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding HighlightedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </Trigger>
+
+                <Trigger Property="IsTriggered" Value="True">
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding TriggeredForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding TriggeredBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding TriggeredBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </Trigger>
+
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsTriggered" Value="True" />
+                        <Condition Property="IsHighlighted" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding TriggeredHighlightedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding TriggeredHighlightedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding TriggeredHighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </MultiTrigger>
+
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsTriggered" Value="True" />
+                        <Condition Property="IsPressed" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Border" Property="Background" Value="{Binding TriggeredPressedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding TriggeredPressedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding TriggeredPressedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </MultiTrigger>
+
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding DisabledBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                    <Setter TargetName="Image" Property="IsColorShift" Value="true" />
+                </Trigger>
+
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsTriggered" Value="True" />
+                        <Condition Property="IsEnabled" Value="False" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Image" Property="ColorShiftBrush" Value="{Binding TriggeredDisabledForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding TriggeredDisabledBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding TriggeredDisabledBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Image" Property="Opacity" Value="1" />
+                </MultiTrigger>
+
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </controls:BaseColoredButton.Template>
+
+
+</controls:BaseColoredButton>

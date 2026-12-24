@@ -1,0 +1,264 @@
+﻿<UserControl
+    x:Class="OverlayCrosshair.Controls.Crosshair.CrosshairEditPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:buttons="clr-namespace:DiscSoft.NET.Common.View.Controls.Buttons;assembly=DiscSoft.NET.Common"
+    xmlns:comboBoxes="clr-namespace:DiscSoft.NET.Common.View.Controls.ComboBoxes;assembly=DiscSoft.NET.Common"
+    xmlns:controls="clr-namespace:DiscSoft.NET.Common.View.Controls;assembly=DiscSoft.NET.Common"
+    xmlns:controls1="clr-namespace:OverlayCrosshair.Controls"
+    xmlns:converters="clr-namespace:DiscSoft.NET.Common.Utils.Converters;assembly=DiscSoft.NET.Common"
+    xmlns:crosshair="clr-namespace:OverlayCrosshair.Controls.Crosshair"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:infrastructure="clr-namespace:OverlayCrosshair.Infrastructure"
+    xmlns:keyBindings="clr-namespace:OverlayCrosshair.Infrastructure.KeyBindings"
+    xmlns:markupExtensions="clr-namespace:DiscSoft.NET.Common.Utils.Markup_Extensions;assembly=DiscSoft.NET.Common"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DataContext="{d:DesignInstance keyBindings:Crosshair}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Template>
+        <ControlTemplate TargetType="crosshair:CrosshairEditPanel">
+            <StackPanel Margin="16,14,4,0">
+
+
+                <StackPanel Margin="0,12,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,3,0,0"
+                        Style="{DynamicResource DTTextBlockStyle}"
+                        Text="Use crosshair" />
+                    <ToggleButton
+                        x:Name="UseCrosshairButton"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Center"
+                        IsChecked="{Binding UseCrosshair}"
+                        Style="{DynamicResource ToggleButton}" />
+                </StackPanel>
+
+                <Border Margin="-11,0,0,0" Background="#3d3d3d">
+                    <StackPanel Margin="11,0,0,16" IsEnabled="{Binding UseCrosshair}">
+
+                        <TextBlock Margin="0,12,0,5" Text="Crosshair" />
+
+                        <crosshair:CrosshairList HorizontalAlignment="Left" SelectedCrosshair="{Binding CrosshairResourceIdx, Mode=TwoWay}" />
+
+                        <TextBlock Margin="0,12,0,5" Text="Size" />
+
+                        <controls1:ScrollableSliderWithReset
+                            x:Name="sliderCrosshair"
+                            Width="320"
+                            HorizontalAlignment="Left"
+                            DefaultValue="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairSizeDefault}}"
+                            IsSnapToTickEnabled="True"
+                            Maximum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairSizeMaxValue}}"
+                            Minimum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairSizeMinValue}}"
+                            ResetButtonVisible="True"
+                            ScrollStep="1"
+                            ScrollableSliderStyle="{StaticResource SliderStyle}"
+                            Value="{Binding Size, Mode=TwoWay}" />
+
+
+
+                        <TextBlock Margin="0,12,0,5" Text="Thickness" />
+
+                        <controls1:ScrollableSliderWithReset
+                            x:Name="sliderSizeCrosshair"
+                            Width="320"
+                            HorizontalAlignment="Left"
+                            DefaultValue="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairThicknessDefaultPercents}}"
+                            IsSnapToTickEnabled="True"
+                            Maximum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairThicknessMaxPercentsValue}}"
+                            Minimum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairThicknessMinPercentsValue}}"
+                            ResetButtonVisible="True"
+                            ScrollStep="10"
+                            ScrollableSliderStyle="{StaticResource SliderStyle}"
+                            Value="{Binding Thickness, Mode=TwoWay}" />
+
+
+
+                        <TextBlock Margin="0,12,0,3" Text="Color" />
+
+                        <controls:zColorPicker
+                            Width="340"
+                            Margin="-10,0,0,0"
+                            HorizontalAlignment="Left"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource ContentBorderBrush}"
+                            Foreground="{DynamicResource CreamBrush}"
+                            PreDefinedColorSquareSize="24"
+                            PreDefinedColorsMargin="4"
+                            PredefinedColors="{x:Static crosshair:CrosshairColorConstants.ColorCollection}"
+                            PredefinedColorsContainerNumberOfColumns="10"
+                            PredefinedColorsContainerNumberOfRows="1"
+                            Color="{Binding Color, Mode=TwoWay}" />
+
+                        <TextBlock
+                            Margin="0,12,0,3"
+                            Style="{DynamicResource DTTextBlockStyle}"
+                            Text="Edging Thickness" />
+
+                        <controls1:ScrollableSliderWithReset
+                            x:Name="thicknessEdgingSlider"
+                            Width="310"
+                            HorizontalAlignment="Left"
+                            DefaultValue="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairEdgingThicknessDefault}}"
+                            IsSnapToTickEnabled="True"
+                            Maximum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairEdgingThicknessMax}}"
+                            Minimum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.CrosshairEdgingThicknessMin}}"
+                            ResetButtonVisible="True"
+                            ScrollStep="10"
+                            ScrollableSliderStyle="{StaticResource SliderStyle}"
+                            Value="{Binding EdgingThickness, Mode=TwoWay}" />
+
+                        <TextBlock
+                            Margin="0,12,0,3"
+                            Style="{DynamicResource DTTextBlockStyle}"
+                            Text="Edging Color" />
+
+                        <controls:zColorPicker
+                            Width="325"
+                            Margin="-10,0,0,0"
+                            HorizontalAlignment="Left"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource ContentBorderBrush}"
+                            Foreground="{DynamicResource CreamBrush}"
+                            PreDefinedColorSquareSize="24"
+                            PreDefinedColorsMargin="4"
+                            PredefinedColors="{x:Static crosshair:CrosshairColorConstants.EdgingColorCollection}"
+                            PredefinedColorsContainerNumberOfColumns="10"
+                            PredefinedColorsContainerNumberOfRows="1"
+                            Color="{Binding EdgingColor, Mode=TwoWay}" />
+
+                        <TextBlock Margin="0,12,0,5" Text="Opacity" />
+
+                        <StackPanel Width="320" HorizontalAlignment="Left">
+                            <controls1:ScrollableSliderWithReset
+                                x:Name="sliderOpacity"
+                                Width="320"
+                                DefaultValue="100"
+                                IsSnapToTickEnabled="True"
+                                Maximum="100"
+                                Minimum="1"
+                                ResetButtonVisible="True"
+                                ScrollStep="10"
+                                ScrollableSliderStyle="{StaticResource SliderStyle}"
+                                Value="{Binding Opacity, Mode=TwoWay}" />
+                            <controls1:RulerControl
+                                Margin="0,0,34,0"
+                                Increment="10"
+                                MaxValue="100"
+                                MinValue="0" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Margin="0,12,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,3,0,0"
+                        Style="{DynamicResource DTTextBlockStyle}"
+                        Text="Use magnifier" />
+                    <ToggleButton
+                        x:Name="UseMagnifierButton"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Center"
+                        IsChecked="{Binding UseMagnifier}"
+                        Style="{DynamicResource ToggleButton}" />
+                </StackPanel>
+
+                <Border Margin="-11,0,0,0" Background="#3d3d3d">
+                    <StackPanel Margin="11,0,0,16" IsEnabled="{Binding UseMagnifier}">
+
+
+                        <TextBlock
+                            Margin="0,12,0,5"
+                            Style="{DynamicResource DTTextBlockStyle}"
+                            Text="Magnification" />
+
+                        <controls1:ScrollableSliderWithReset
+                            x:Name="sliderMagnification"
+                            Width="320"
+                            HorizontalAlignment="Left"
+                            DefaultValue="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationDefault}}"
+                            IsSnapToTickEnabled="True"
+                            Maximum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationMaxValue}}"
+                            Minimum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationMinValue}}"
+                            ResetButtonVisible="True"
+                            ScrollableSliderStyle="{StaticResource SliderStyle}"
+                            TickFrequency="0.1"
+                            Value="{Binding Magnification, Mode=TwoWay}" />
+                        <controls1:RulerControl
+                            Margin="0,0,44,0"
+                            Increment="1"
+                            MaxValue="{markupExtensions:CastObjectToInt {x:Static infrastructure:Constants.MagnificationMaxValue}}"
+                            MinValue="{markupExtensions:CastObjectToInt {x:Static infrastructure:Constants.MagnificationMinValue}}" />
+
+
+                        <TextBlock
+                            Margin="0,12,0,5"
+                            Style="{DynamicResource DTTextBlockStyle}"
+                            Text="Magnification Size" />
+
+                        <controls1:ScrollableSliderWithReset
+                            x:Name="sliderMagnificationSize"
+                            Width="320"
+                            HorizontalAlignment="Left"
+                            DefaultValue="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationSizePercentsDefault}}"
+                            IsSnapToTickEnabled="True"
+                            Maximum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationSizePercentsMaxValue}}"
+                            Minimum="{markupExtensions:CastObjectToDouble {x:Static infrastructure:Constants.MagnificationSizePercentsMinValue}}"
+                            ResetButtonVisible="True"
+                            ScrollStep="1"
+                            ScrollableSliderStyle="{StaticResource SliderStyle}"
+                            Value="{Binding MagnificationSizePercents, Mode=TwoWay}" />
+
+                        <controls1:RulerControl
+                            Margin="0,0,44,0"
+                            Increment="10"
+                            MaxValue="{markupExtensions:CastObjectToInt {x:Static infrastructure:Constants.MagnificationSizePercentsMaxValue}}"
+                            MinValue="{markupExtensions:CastObjectToInt {x:Static infrastructure:Constants.MagnificationSizePercentsMinValue}}" />
+
+
+                    </StackPanel>
+
+
+
+                </Border>
+                <StackPanel Margin="17,0,0,0" Visibility="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=IsManyMonitors, Converter={converters:BooleanToVisibilityConverter}}">
+                    <TextBlock
+                        Margin="0,17,0,0"
+                        Style="{DynamicResource DTTextBlockStyle}"
+                        Text="Monitor" />
+                    <comboBoxes:ColoredComboBox
+                        Name="MonitorsCB"
+                        Width="220"
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Left"
+                        ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Monitors}"
+                        SelectedItem="{Binding SelectedMonitor}" />
+                </StackPanel>
+
+                <buttons:ColoredButton
+                    x:Name="ResetToDefaultButton"
+                    Grid.Row="1"
+                    Margin="0,24,0,12"
+                    HorizontalAlignment="Left"
+                    Command="{Binding RestoreToDefaultsCommand}"
+                    Content="Restore to defaults"
+                    Style="{DynamicResource Button}" />
+
+                <buttons:ColoredButton
+                    x:Name="TurnOnOff"
+                    Grid.Row="1"
+                    Margin="0,0,0,24"
+                    HorizontalAlignment="Left"
+                    Command="{Binding TurnOnOffCommand}"
+                    Content="Turn On/Off"
+                    IsTriggered="True"
+                    Style="{DynamicResource Button}"
+                    TriggeredForeground="Black" />
+
+            </StackPanel>
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

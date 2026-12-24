@@ -1,0 +1,52 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair01.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair02.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair03.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair04.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair05.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair06.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair07.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair08.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair09.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair10.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair11.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair12.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair13.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair14.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair15.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair16.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair17.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair18.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair19.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair20.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair21.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair22.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair23.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair24.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/Crosshair25.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/CrosshairPosDown.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/CrosshairPosUp.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/CrosshairPosLeft.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/CrosshairPosRight.xaml" />
+        <ResourceDictionary Source="SVG/Crosshair/CrosshairPosCenter.xaml" />
+        <ResourceDictionary Source="SVG/Reset.xaml" />
+        <ResourceDictionary Source="SVG/Centerlines.xaml" />
+
+    </ResourceDictionary.MergedDictionaries>
+
+
+    <ImageSource x:Key="CrosshairBackground1">Images\Crosshair\CrosshairBackground1.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground2">Images\Crosshair\CrosshairBackground2.jpg</ImageSource>
+    <ImageSource x:Key="CrosshairBackground3">Images\Crosshair\CrosshairBackground3.jpg</ImageSource>
+    <ImageSource x:Key="CrosshairBackground4">Images\Crosshair\CrosshairBackground4.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground5">Images\Crosshair\CrosshairBackground5.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground6">Images\Crosshair\CrosshairBackground6.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground7">Images\Crosshair\CrosshairBackground7.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground8">Images\Crosshair\CrosshairBackground8.png</ImageSource>
+    <ImageSource x:Key="CrosshairBackground9">Images\Crosshair\CrosshairBackground9.png</ImageSource>
+</ResourceDictionary>

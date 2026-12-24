@@ -1,0 +1,370 @@
+﻿<comboBoxes:BaseColoredComboBox
+    x:Class="DiscSoft.NET.Common.View.Controls.ComboBoxes.ColoredComboBox"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:comboBoxes="clr-namespace:DiscSoft.NET.Common.View.Controls.ComboBoxes"
+    xmlns:converters="clr-namespace:DiscSoft.NET.Common.Utils.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:recolorableImages="clr-namespace:DiscSoft.NET.Common.View.RecolorableImages"
+    Focusable="True"
+    mc:Ignorable="d">
+
+    <comboBoxes:BaseColoredComboBox.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ScrollBar/ScrollBarStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="{x:Type ComboBoxItem}">
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource RIFocusVisualStyle}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+
+                            <Grid>
+                                <Border
+                                    Name="bdActive"
+                                    Height="{Binding ActiveLineHeight, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    Margin="{Binding ItemBorderThickness, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    HorizontalAlignment="Left"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="1.5"
+                                    CornerRadius="1" />
+
+                                <Border
+                                    x:Name="Border"
+                                    MinHeight="{Binding ItemMinHeight, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    Padding="{Binding ContentMargin, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    Background="Transparent"
+                                    BorderBrush="{Binding ItemBorderBrush, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    BorderThickness="{Binding ItemBorderThickness, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}"
+                                    CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}">
+                                    <ContentPresenter />
+                                </Border>
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="{Binding ItemHighlightedBackground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding ItemHighlightedBorderBrush, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter Property="Foreground" Value="{Binding ItemHighlightedForeground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                </Trigger>
+
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="{Binding ItemSelectedBackground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding ItemSelectedBorderBrush, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter Property="Foreground" Value="{Binding ItemSelectedForeground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter TargetName="bdActive" Property="BorderBrush" Value="{Binding ActiveLineBrush, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding LimitPopupWidthToComboBoxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" Value="True">
+                                    <Setter TargetName="Border" Property="Width" Value="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                </DataTrigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                        <Condition Property="IsSelected" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Border" Property="Background" Value="{Binding ItemSelectedHighlightedBackground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding ItemSelectedHighlightedBorderBrush, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                    <Setter Property="Foreground" Value="{Binding ItemSelectedHighlightedForeground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type comboBoxes:ColoredComboBox}}}" />
+                                </MultiTrigger>
+
+                            </ControlTemplate.Triggers>
+
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="{x:Type ToggleButton}">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Right" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
+
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border Padding="5,0" Background="Transparent">
+                                <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+
+                                    <recolorableImages:RecolorableSVG
+                                        x:Name="imgCmbExpand"
+                                        ColorShiftBrush="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}, Converter={converters:SolidColorBrushToColor}}"
+                                        Drawing="{DynamicResource RollDown}"
+                                        IsColorShift="True"
+                                        Stretch="None" />
+
+                                    <recolorableImages:RecolorableSVG
+                                        x:Name="imgCmbCollapse"
+                                        ColorShiftBrush="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}, Converter={converters:SolidColorBrushToColor}}"
+                                        Drawing="{DynamicResource RollUp}"
+                                        IsColorShift="True"
+                                        Stretch="None" />
+                                </Grid>
+                            </Border>
+
+                            <ControlTemplate.Triggers>
+
+                                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                                    <Setter TargetName="imgCmbExpand" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="imgCmbCollapse" Property="Visibility" Value="Visible" />
+                                </Trigger>
+
+                                <Trigger Property="ToggleButton.IsChecked" Value="False">
+                                    <Setter TargetName="imgCmbExpand" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="imgCmbCollapse" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+
+                            </ControlTemplate.Triggers>
+
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="{x:Type ScrollViewer}">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <Grid Background="{TemplateBinding Background}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <ScrollContentPresenter
+                                        x:Name="PART_ScrollContentPresenter"
+                                        Grid.RowSpan="2"
+                                        Grid.ColumnSpan="2"
+                                        Margin="{TemplateBinding Padding}"
+                                        CanContentScroll="{TemplateBinding CanContentScroll}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        Cursor="{TemplateBinding Cursor}" />
+
+                                    <Rectangle
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Fill="{Binding Path=Background, ElementName=PART_VerticalScrollBar}"
+                                        Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+                                    <Rectangle
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Fill="{Binding Path=Background, ElementName=PART_HorizontalScrollBar}"
+                                        Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" />
+
+                                    <ScrollBar
+                                        x:Name="PART_VerticalScrollBar"
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Width="{TemplateBinding Width}"
+                                        IsTabStop="False"
+                                        Maximum="{TemplateBinding ScrollableHeight}"
+                                        Minimum="0"
+                                        Orientation="Vertical"
+                                        Template="{DynamicResource NewScrollVerticalTemplate}"
+                                        ViewportSize="{TemplateBinding ViewportHeight}"
+                                        Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                        Value="{TemplateBinding VerticalOffset}" />
+
+                                    <ScrollBar
+                                        x:Name="PART_HorizontalScrollBar"
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Height="{TemplateBinding Height}"
+                                        IsTabStop="False"
+                                        Maximum="{TemplateBinding ScrollableWidth}"
+                                        Minimum="0"
+                                        Orientation="Horizontal"
+                                        Template="{StaticResource NewScrollHorizontalTemplate}"
+                                        ViewportSize="{TemplateBinding ViewportWidth}"
+                                        Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
+                                        Value="{TemplateBinding HorizontalOffset}" />
+
+                                </Grid>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+
+    </comboBoxes:BaseColoredComboBox.Resources>
+
+    <comboBoxes:BaseColoredComboBox.Template>
+        <ControlTemplate TargetType="{x:Type comboBoxes:ColoredComboBox}">
+
+            <ContentControl
+                x:Name="Container"
+                Focusable="False"
+                Foreground="{TemplateBinding Foreground}">
+                <Grid>
+                    <Border
+                        Name="Border"
+                        Width="{TemplateBinding Width}"
+                        Height="{TemplateBinding Height}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <Grid>
+
+                            <ContentPresenter
+                                Name="ContentSite"
+                                Margin="{TemplateBinding ContentMargin}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectedItemTemplate}"
+                                ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                Focusable="False" />
+
+                            <ToggleButton
+                                Name="ToggleButton"
+                                Margin="{TemplateBinding ToggleButtonMargin}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                Foreground="{TemplateBinding Foreground}"
+                                IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                IsEnabled="{TemplateBinding IsEnabled}" />
+
+                            <TextBlock
+                                x:Name="watermark"
+                                Margin="3,0,24,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False"
+                                TextTrimming="CharacterEllipsis"
+                                Text="{TemplateBinding WatermarkItemNotSelected}"
+                                Visibility="Hidden" />
+
+                        </Grid>
+                    </Border>
+
+                    <Popup
+                        Name="PART_Popup"
+                        AllowsTransparency="True"
+                        IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Grid Name="DropDown" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <Border
+                                Name="DropDownBorder"
+                                Background="{TemplateBinding PopupBackground}"
+                                BorderBrush="{TemplateBinding PopupBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding PopupCornerRadius}">
+                                <Border.Effect>
+                                    <DropShadowEffect
+                                        BlurRadius="16"
+                                        Direction="-75"
+                                        Opacity="0.4"
+                                        ShadowDepth="0"
+                                        Color="{DynamicResource ShadowColor}" />
+                                </Border.Effect>
+                                <Border
+                                    Name="ItemContainerBorder"
+                                    BorderBrush="{TemplateBinding ItemContainerBorderBrush}"
+                                    BorderThickness="{TemplateBinding ItemContainerBorderThickness}">
+                                    <ScrollViewer HorizontalScrollBarVisibility="Hidden">
+                                        <VirtualizingStackPanel
+                                            IsItemsHost="True"
+                                            IsVirtualizing="True"
+                                            KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </Popup>
+
+                </Grid>
+            </ContentControl>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="SelectedItemTemplate" Value="{x:Null}">
+                    <Setter TargetName="ContentSite" Property="ContentTemplate" Value="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="LimitPopupWidthToComboBoxWidth" Value="True">
+                    <Setter TargetName="DropDown" Property="MaxWidth" Value="{Binding MaxWidthPopup, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="DropDown" Property="MinWidth" Value="{Binding MaxWidthPopup, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="ItemContainerBorder" Property="MaxWidth" Value="{Binding MaxWidthPopup, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="IsUWPMode" Value="True">
+                    <Setter TargetName="DropDownBorder" Property="Padding" Value="{Binding UWPModePopupMargin, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="HasItems" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Foreground" Value="{DynamicResource DisabledControlForegroundColor}" />
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="IsHitTestVisible" Value="False" />
+                    <Setter Property="Focusable" Value="False" />
+                    <Setter TargetName="DropDownBorder" Property="Height" Value="30" />
+                </Trigger>
+
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Container" Property="Foreground" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding DisabledBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+
+                    <Setter Property="Focusable" Value="False" />
+                </Trigger>
+
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="IsHighlighted" Value="True" />
+                </Trigger>
+
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOverHiglightEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Border" Property="Background" Value="{Binding HighlightedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="ToggleButton" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Container" Property="Foreground" Value="{Binding HighlightedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                </MultiTrigger>
+
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="{Binding HighlightedBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="ToggleButton" Property="BorderBrush" Value="{Binding HighlightedBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+
+                    <Setter TargetName="Container" Property="Foreground" Value="{Binding HighlightedForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="SelectedItem" Value="{x:Null}">
+                    <Setter TargetName="watermark" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="watermark" Property="Text" Value="{Binding WatermarkItemNotSelected, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Setter TargetName="Border" Property="ToolTip" Value="{Binding WatermarkItemNotSelected, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="HasItems" Value="False">
+                    <Setter TargetName="watermark" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="watermark" Property="Text" Value="{Binding WatermarkNoItems, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Trigger>
+
+                <Trigger Property="IsShadowPresent" Value="False">
+                    <Setter TargetName="DropDownBorder" Property="Effect" Value="{x:Null}" />
+                </Trigger>
+
+            </ControlTemplate.Triggers>
+
+        </ControlTemplate>
+    </comboBoxes:BaseColoredComboBox.Template>
+
+</comboBoxes:BaseColoredComboBox>

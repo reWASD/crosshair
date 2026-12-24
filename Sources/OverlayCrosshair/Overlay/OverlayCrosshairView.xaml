@@ -1,0 +1,55 @@
+﻿<Window
+    x:Class="DTOverlay.OverlayCrosshairView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:OverlayCrosshair.Utils.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:overlayApi="clr-namespace:DTOverlay"
+    xmlns:recolorableImages="clr-namespace:DiscSoft.NET.Common.View.RecolorableImages;assembly=DiscSoft.NET.Common"
+    Title="Crosshair overlay"
+    Width="1"
+    Height="1"
+    d:DataContext="{d:DesignInstance overlayApi:OverlayCrosshairVM}"
+    AllowsTransparency="True"
+    AutomationProperties.AutomationId="OverlayCrosshair"
+    Background="Transparent"
+    RenderOptions.ClearTypeHint="Enabled"
+    ShowInTaskbar="False"
+    SizeChanged="UpdateSize"
+    TextOptions.TextFormattingMode="Ideal"
+    Topmost="True"
+    UseLayoutRounding="True"
+    WindowStartupLocation="Manual"
+    WindowStyle="None"
+    mc:Ignorable="d">
+
+    <Grid>
+        <recolorableImages:RecolorableSVG
+            x:Name="CrosshairEdgingSVG"
+            Width="{Binding Size}"
+            Height="{Binding Size}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            ColorShiftBrush="{Binding EdgingBrush}"
+            Drawing="{Binding CrosshairType, Converter={converters:CrosshairIndexToDrawingConverter}}"
+            IsColorShift="True"
+            IsThicknessScale="True"
+            Opacity="{Binding Opacity}"
+            ThicknessScalePercent="{Binding EdgingThickness}" />
+
+        <recolorableImages:RecolorableSVG
+            x:Name="CrosshairSVG"
+            Width="{Binding Size}"
+            Height="{Binding Size}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            ColorShiftBrush="{Binding Brush}"
+            Drawing="{Binding CrosshairType, Converter={converters:CrosshairIndexToDrawingConverter}}"
+            IsColorShift="True"
+            IsThicknessScale="True"
+            Opacity="{Binding Opacity}"
+            ThicknessScalePercent="{Binding Thickness}" />
+    </Grid>
+
+</Window>

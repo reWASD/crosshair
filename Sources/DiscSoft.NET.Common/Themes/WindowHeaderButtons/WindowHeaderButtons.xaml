@@ -1,0 +1,32 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:buttons="clr-namespace:DiscSoft.NET.Common.View.Controls.Buttons">
+
+    <Style x:Key="WindowHeaderButtonStyle" TargetType="{x:Type buttons:RecolorableImageButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Width" Value="45" />
+        <Setter Property="HighlightedBackground" Value="#525252" />
+        <Setter Property="PressedBackground" Value="#404040" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsColorShift" Value="True" />
+        <Setter Property="ColorShiftBrush" Value="{DynamicResource ForegroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+        <Setter Property="HighlightedForeground" Value="{DynamicResource ForegroundBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style
+        x:Key="WindowHeaderCloseButtonStyle"
+        BasedOn="{StaticResource WindowHeaderButtonStyle}"
+        TargetType="{x:Type buttons:RecolorableImageButton}">
+        <Setter Property="HighlightedBackground" Value="#e81123" />
+        <Setter Property="PressedBackground" Value="#e09da3" />
+    </Style>
+
+    <Style x:Key="WindowButtonsHolderStyle" TargetType="{x:Type FrameworkElement}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="0,0,0,0" />
+    </Style>
+
+</ResourceDictionary>

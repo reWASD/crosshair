@@ -1,0 +1,58 @@
+﻿<UserControl
+    x:Class="OverlayCrosshair.Controls.ScrollableSliderWithReset"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:buttons="clr-namespace:DiscSoft.NET.Common.View.Controls.Buttons;assembly=DiscSoft.NET.Common"
+    xmlns:controls="clr-namespace:DiscSoft.NET.Common.View.Controls;assembly=DiscSoft.NET.Common"
+    xmlns:converters="clr-namespace:DiscSoft.NET.Common.Utils.Converters;assembly=DiscSoft.NET.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OverlayCrosshair.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <UserControl.Template>
+        <ControlTemplate TargetType="{x:Type local:ScrollableSliderWithReset}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <controls:ScrollableSlider
+                    x:Name="ScrollableSlider"
+                    Margin="0,0,6,0"
+                    InvertFill="{TemplateBinding InvertFill}"
+                    IsSnapToTickEnabled="{TemplateBinding IsSnapToTickEnabled}"
+                    LargeChange="{TemplateBinding LargeChange}"
+                    Maximum="{TemplateBinding Maximum}"
+                    Minimum="{TemplateBinding Minimum}"
+                    MouseDoubleClick="ResetButton_OnClick"
+                    ScrollStep="{TemplateBinding ScrollStep}"
+                    SmallChange="{TemplateBinding SmallChange}"
+                    Style="{TemplateBinding ScrollableSliderStyle}"
+                    TickFrequency="{TemplateBinding TickFrequency}"
+                    ToolTip="{TemplateBinding Value}"
+                    Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                <buttons:SVGButton
+                    x:Name="resetButton"
+                    Grid.Column="1"
+                    Margin="6,0,0,0"
+                    Click="ResetButton_OnClick"
+                    ColorShiftBrush="{Binding Foreground, ElementName=ScrollableSlider}"
+                    Drawing="{StaticResource Reset}"
+                    Foreground="{Binding Foreground, ElementName=ScrollableSlider}"
+                    HighlightedForeground="{Binding Foreground, ElementName=ScrollableSlider}"
+                    IsTriggerSelfOnClick="False"
+                    PressedBackground="{Binding Foreground, ElementName=ScrollableSlider}"
+                    SVGMargin="4,0,0,0"
+                    Style="{DynamicResource ButtonRounded}"
+                    ToolTip="Reset to default settings"
+                    TriggeredBackground="{Binding Foreground, ElementName=ScrollableSlider}"
+                    UntriggerSelfOnUnload="False"
+                    Visibility="{Binding ResetButtonVisible, RelativeSource={RelativeSource TemplatedParent}, Converter={converters:BooleanToVisibilityConverter}}" />
+            </Grid>
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

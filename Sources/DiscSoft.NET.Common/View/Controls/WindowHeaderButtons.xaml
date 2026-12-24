@@ -1,0 +1,61 @@
+﻿<UserControl
+    x:Class="DiscSoft.NET.Common.View.Controls.WindowHeaderButtons"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:buttons="clr-namespace:DiscSoft.NET.Common.View.Controls.Buttons"
+    xmlns:controls="clr-namespace:DiscSoft.NET.Common.View.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DataContext="{d:DesignInstance controls:WindowHeaderButtons}"
+    d:DesignHeight="100"
+    d:DesignWidth="200"
+    Focusable="False"
+    mc:Ignorable="d">
+
+    <UserControl.Template>
+        <ControlTemplate TargetType="controls:WindowHeaderButtons">
+
+            <Grid
+                x:Name="WindowButtonsHolder"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Focusable="False"
+                Style="{DynamicResource WindowButtonsHolderStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <buttons:RecolorableImageButton
+                    x:Name="MinimizeButton"
+                    Click="MinimizeButton_Click"
+                    Source="{DynamicResource IcoMinimizeDefault}"
+                    Style="{DynamicResource WindowHeaderButtonStyle}"
+                    ToolTip="Minimize"
+                    Visibility="{TemplateBinding VisibilityMinimizeButton}" />
+
+                <buttons:RecolorableImageButton
+                    x:Name="MaximizeButton"
+                    Grid.Column="1"
+                    Click="MaximizeButton_Click"
+                    Source="{Binding MaximizeIcoDefault}"
+                    Style="{DynamicResource WindowHeaderButtonStyle}"
+                    ToolTip="Maximize"
+                    Visibility="{TemplateBinding VisibilityMaximizeButton}" />
+
+                <buttons:RecolorableImageButton
+                    x:Name="ExitButton"
+                    Grid.Column="2"
+                    Click="CloseButton_Click"
+                    Source="{DynamicResource IcoCloseDefault}"
+                    Style="{DynamicResource WindowHeaderCloseButtonStyle}"
+                    ToolTip="Close"
+                    Visibility="{TemplateBinding VisibilityCloseButton}" />
+
+            </Grid>
+
+        </ControlTemplate>
+    </UserControl.Template>
+
+</UserControl>

@@ -1,0 +1,9 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  Custom window Header buttons Close, Minimize, etc.  -->
+    <ImageSource x:Key="IcoMinimizeDefault">_Images4k/WindowHeaderButtons/ico_Minimize@4k.png</ImageSource>
+    <ImageSource x:Key="IcoMaximizeDefault">_Images4k/WindowHeaderButtons/ico_Maximize@4k.png</ImageSource>
+    <ImageSource x:Key="IcoNormalizeDefault">_Images4k/WindowHeaderButtons/ico_Restore@4k.png</ImageSource>
+    <ImageSource x:Key="IcoCloseDefault">_Images4k/WindowHeaderButtons/ico_Close@4k.png</ImageSource>
+
+</ResourceDictionary>

@@ -1,0 +1,14 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Combobox/RollDown.xaml" />
+        <ResourceDictionary Source="Combobox/RollUp.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  Custom window Header buttons Close, Minimize, etc.  -->
+    <ImageSource x:Key="IcoMinimizeDefault">WindowHeaderButtons/ico_Minimize.png</ImageSource>
+    <ImageSource x:Key="IcoMaximizeDefault">WindowHeaderButtons/ico_Maximize.png</ImageSource>
+    <ImageSource x:Key="IcoNormalizeDefault">WindowHeaderButtons/ico_Restore.png</ImageSource>
+    <ImageSource x:Key="IcoCloseDefault">WindowHeaderButtons/ico_Close.png</ImageSource>
+
+</ResourceDictionary>

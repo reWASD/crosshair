@@ -1,0 +1,69 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="CreamColor">#FFE795</Color>
+    <Color x:Key="CreamColorHighlighted">#FFFFFF</Color>
+    <Color x:Key="CreamColorPressed">#e2e2e2</Color>
+
+    <SolidColorBrush x:Key="ContentBorderBrush" Color="#494949" />
+
+    <SolidColorBrush x:Key="WindowBackground" Color="#2b2b2b" />
+
+    <SolidColorBrush x:Key="MainWindowBorderBrush" Color="#494949" />
+
+    <SolidColorBrush x:Key="WindowForeground" Color="White" />
+
+    <SolidColorBrush x:Key="ContentBackground" Color="#303030" />
+    <SolidColorBrush
+        x:Key="DisabledContentBackground"
+        Opacity="0.7"
+        Color="#303030" />
+    <SolidColorBrush x:Key="ItemControlHighlightedBackground" Color="#3F3F3F" />
+
+    <SolidColorBrush x:Key="ForegroundColor" Color="White" />
+
+    <SolidColorBrush x:Key="ForegroundBrush" Color="White" />
+
+    <SolidColorBrush x:Key="CreamForegroundBrush" Color="{StaticResource CreamColor}" />
+
+    <SolidColorBrush x:Key="DisabledControlForegroundColor" Color="#858585" />
+
+    <SolidColorBrush x:Key="ButtonBackground" Color="#3F3F3F" />
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#494949" />
+    <SolidColorBrush x:Key="ButtonForeground" Color="White" />
+
+    <SolidColorBrush x:Key="ButtonBackgroundHover" Color="#494949" />
+    <SolidColorBrush x:Key="ButtonBorderBrushHover" Color="#494949" />
+
+    <SolidColorBrush x:Key="ButtonActiveForeground" Color="#323232" />
+
+    <SolidColorBrush x:Key="PressedBorderBrush" Color="#3F3F3F" />
+    <SolidColorBrush x:Key="PressedBackgroundBrush" Color="#4A4A4A" />
+    <SolidColorBrush x:Key="PressedForeground" Color="White" />
+
+    <SolidColorBrush x:Key="DisabledButtonForeground" Color="#868686" />
+    <SolidColorBrush x:Key="DisabledButtonBorderBrush" Color="#868686" />
+    <SolidColorBrush x:Key="DisabledButtonBackground" Color="#393939" />
+
+    <SolidColorBrush x:Key="TriggeredForeground" Color="#323232" />
+
+    <SolidColorBrush x:Key="CreamBrush" Color="{StaticResource CreamColor}" />
+    <SolidColorBrush
+        x:Key="DisabledForeground"
+        Opacity="0.7"
+        Color="White" />
+
+    <SolidColorBrush x:Key="CreamBrushHighlighted" Color="{StaticResource CreamColorHighlighted}" />
+
+    <SolidColorBrush x:Key="CreamBrushPressed" Color="{StaticResource CreamColorPressed}" />
+
+    <SolidColorBrush x:Key="ThumbBackground" Color="#525252" />
+
+    <SolidColorBrush x:Key="ThumbBackgroundHover" Color="#595959" />
+
+    <SolidColorBrush x:Key="MenuBackground" Color="#3f3f3f" />
+
+    <SolidColorBrush x:Key="ListBoxItemHoverBackground" Color="#3d3d3d" />
+
+    <SolidColorBrush x:Key="TooltipBorder" Color="#767678" />
+
+</ResourceDictionary>
